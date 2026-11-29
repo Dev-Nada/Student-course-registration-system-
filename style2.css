@@ -1,0 +1,312 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+}
+body{
+    background-color: rgb(3, 40, 26);
+    
+}
+.container{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+
+    
+}
+.sidebar{
+    grid-column: 1;
+    grid-row: 1 / -1;
+    height: 100vh;
+    background-color:rgb(37, 64, 49) ;
+    box-sizing: border-box;
+    border: 2px solid black;
+    display: block;
+    margin: 10px;
+    padding: 1px;
+    border-radius: 10px;  
+    
+}
+.sidebar li{
+    display: block;
+    justify-content: space-around;
+    text-align: center;
+    margin: 20px;
+    padding: 10px;
+    
+}
+.sidebar li a{
+    text-decoration: none;
+    color:rgb(230, 217, 201);
+    width: 100%;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.logo{
+    font-size: 2rem;
+    font-weight: 5px;
+    text-shadow: 2px 2px 1px rgba(137, 197, 173, 0.406);
+    
+}
+.sideLink{
+    font-size:1.7rem ;
+}
+
+.sideLink:hover{
+    color: white;
+    transition: 0.1s;
+}
+.welcome{
+    grid-column: 2 / 5;
+    grid-row: 1;
+    position: relative;
+    top: 60px;
+    left: 30px;
+    font-family:sans-serif;
+    color: rgb(235, 235, 227);
+}
+    
+
+.welcome p{
+    margin-top: 20px;
+    font-size: 25px;
+}
+.SumCards{
+    grid-column: 2 / -1;
+    grid-row: 2;
+    position: relative;
+    left: 30px;
+    top: 100px;
+    display: flex;
+    gap: 10px;
+}
+.Card{
+    border: 4px solid rgba(0, 0, 0, 0.057);
+    border-radius: 12px;
+    border-top-color: rgb(222, 189, 8);
+    border-top-left-radius:30px ;
+    border-top-width: 5px;
+    padding: 20px 70px;
+    width: 30%;
+    background-color:rgba(67, 123, 100, 0.231);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.Card p{
+    color: gray;
+    font-size: 20px;
+}
+.Card h2{
+    color: whitesmoke;
+}
+.Card button{
+    border: 1px solid rgb(25, 79, 49);
+    padding: 10px;
+    background-color: beige;
+    border-radius: 8px;
+    width: 170px;
+}
+.Card a{
+    text-decoration: none;
+    font-size:17px;
+    color: rgb(12, 48, 28);
+}
+.Card button:hover{
+    background-color:whitesmoke;
+    border-radius: 5px;
+    transition: 0.1s;
+    
+}
+.Card a:hover{
+    color: black;
+    transition: 0.01s;
+}
+.regCourses{
+    grid-column: 2 / -1;
+    grid-row: 3;
+    position:relative;
+    left: 30px;
+    top: 120px;
+    border: 3px solid rgba(0, 0, 0, 0.057);
+    border-radius: 20px;
+    padding: 25px;
+    width: 92%;
+    background-color: rgba(67, 123, 100, 0.231);
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    
+}
+.regCourses p{
+    font-size: 20px;
+    margin: 30px 0px 0px 5px;
+    color:rgb(168, 181, 174) ;
+    font-weight: bold;
+}
+.regTable{
+    grid-column: 2 / -1;
+    width: 96%;
+    
+}
+.regTable tr{
+    border-bottom: 2px solid rgba(128, 128, 128, 0.639);
+    display: flex;
+    padding: 25px;
+    gap: 30px;
+    justify-content: space-around;
+    font-size: 15px;
+    text-align: left;
+    color: whitesmoke;
+}
+
+.dropbtn{
+    background-color: rgb(177, 5, 5);
+    border-radius: 10px;
+    padding: 7px;
+    border:none;
+
+}
+.dropbtn a{
+    text-decoration: none;
+    font-size:15px;
+    color: white;
+}
+.dropbtn:hover{
+    scale: 1.1;
+}
+
+
+/*  course details page */
+.content{
+    grid-column: 2 / -1;
+    display: flex;
+    flex-direction: column;
+    margin: 40px 30px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.back{
+    color:rgb(230, 217, 201);
+    font-size: 20px;
+    margin: 15px 20px;
+}
+.back:hover{
+    color:white ;
+}
+.courseName{
+    font-size: 40px;
+    font-weight: 10px;
+    color: rgb(114, 184, 146);
+    margin:30px 20px ;
+}
+.descripCard{
+    border: 4px solid rgba(31, 75, 51, 0.29);
+    border-radius: 20px;
+    background-color: rgba(67, 123, 100, 0.231);
+    padding: 20px;
+}
+.descripPart {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+    font-size: 20px;
+}
+.descripPart h2{
+    color: white;
+}
+.descripPart p{
+    color: rgb(222, 220, 220);
+}
+
+
+.descripCard button{
+    margin:0 10px 10px 800px;
+    background-color: goldenrod;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid rgb(31, 75, 51);
+    
+}
+.descripCard button a{
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+}
+.descripCard button:hover{
+    scale: 1.1;
+}
+
+
+/* courses list page */
+.header{
+    grid-column: 2 / -1;
+    margin: 50px 30px;
+    padding: 10px;
+
+}
+.header h1{
+    color:rgb(230, 217, 201) ;
+}
+.headBars{
+    display: flex;
+    gap: 15px;
+    align-items: center;
+
+}
+.headBars input {
+    margin: 30px 10px;
+    padding:10px 20px;
+    width: 65%;
+    border: 2px solid rgb(91, 91, 91);
+    border-radius: 10px;
+    background-color: rgb(25, 36, 33);
+}
+.filter{
+    margin: 30px 10px;
+    padding:10px 20px;
+    width: 25%;
+    border: 2px solid rgb(91, 91, 91);
+    border-radius: 10px;
+    color: gray;
+    background-color: rgb(25, 36, 33);
+}
+.filter option{
+    font-size: 17px;
+    color:beige ;
+    background-color: rgba(31, 75, 51, 0.427);
+}
+
+.coursesList{
+    border: 3px solid rgba(0, 0, 0, 0.057);
+    border-radius: 20px;
+    padding: 25px;
+    width: 92%;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    background-color: rgba(67, 123, 100, 0.231);
+    
+}
+.coursesList thead{
+    color: grey;
+}
+.Dbtn{
+    background-color: antiquewhite;
+    border: 2px solid rgb(31, 75, 51);
+    border-radius: 10px;
+    padding: 10px;
+}
+.coursesList button a{
+    text-decoration: none;
+    color:rgb(31, 75, 51) ;
+    font-size: 15px;
+}
+.Rbtn{
+    background-color: goldenrod;
+    border: 2px solid rgb(31, 75, 51);
+    border-radius: 10px;
+    padding: 10px; 
+}
+.coursesList button:hover{
+    scale: 1.1;
+}
