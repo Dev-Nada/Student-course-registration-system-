@@ -1,297 +1,1190 @@
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-
-}
-body{
-    background-color: rgb(241, 242, 234);
-    
-}
-.container{
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    grid-template-rows: auto auto 1fr;
-    align-items: start;
-
-    
-}
-.sidebar{
-    grid-column: 1;
-    grid-row: 1 / -1;
-    height: 100vh;
-    background-color:rgb(187, 227, 211) ;
-    box-sizing: border-box;
-    border: 3px solid rgb(25, 79, 49);
-    display: block;
-    margin: 10px;
-    padding: 1px;
-    border-radius: 10px;  
-    
-}
-.sidebar li{
-    display: block;
-    justify-content: space-around;
-    text-align: center;
-    margin: 20px;
-    padding: 10px;
-    
-}
-.sidebar li a{
-    text-decoration: none;
-    color: rgb(4, 45, 35);
-    width: 100%;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-}
-.logo{
-    font-size: 2rem;
-    font-weight: 5px;
-    text-shadow: 2px 2px 1px rgb(12, 158, 100);
-    
-}
-.sideLink{
-    font-size:1.7rem ;
+:root {
+  --bg: rgb(241, 242, 234);
+  --card: whitesmoke;
+  --text: rgb(30, 30, 30);
+  --muted: gray;
+  --primary: rgb(25, 79, 49);
+  --heading: rgb(26, 88, 54);
+  --link: rgb(25, 79, 49);
+  --sidebar-bg: rgb(187, 227, 211);
+  --sidebar-text: rgb(4, 45, 35);
+  --logo-shadow: rgb(12, 158, 100);
+  --border: rgba(0, 0, 0, 0.057);
+  --input-bg: white;
+  --input-border: rgb(91, 91, 91);
+  --btn-bg: rgb(239, 239, 239);
+  --btn-soft: rgb(222, 238, 229);
+  --track: rgb(225, 225, 215);
+  --gap: 30px;
+  --accent: rgb(30, 110, 66);
+  --accent-hover: rgb(22, 86, 51);
+  --accent-border: rgb(25, 79, 49);
+  --accent-text: white;
+  --focus: rgb(30, 110, 66);
+  --danger: rgb(177, 5, 5);
+  --danger-text: rgb(177, 5, 5);
+  --danger-soft: rgba(177, 5, 5, 0.15);
+  --success-soft: rgba(25, 79, 49, 0.16);
+  --icon-bg: transparent;
+  --course-bg: rgb(187, 227, 211);
+  --course-text: rgb(4, 45, 35);
+  --course-border: rgb(25, 79, 49);
+  --grid-line: rgba(0, 0, 0, 0.12);
+  --head-bg: rgb(232, 238, 233);
+  --cell-alt: rgba(25, 79, 49, 0.04);
+  --cell-hover: rgba(25, 79, 49, 0.09);
 }
 
-.sideLink:hover{
-    background-color: rgb(25, 79, 49);
-    padding: 10px;
-    border-radius: 5px;
-    color: white;
-    transition: 0.1s;
-    width: 100%;
-}
-.welcome{
-    grid-column: 2 / 5;
-    grid-row: 1;
-    position: relative;
-    top: 60px;
-    left: 30px;
-    font-family:sans-serif;
-}
-    
-
-.welcome p{
-    margin-top: 20px;
-    font-size: 25px;
-}
-.SumCards{
-    grid-column: 2 / -1;
-    grid-row: 2;
-    position: relative;
-    left: 30px;
-    top: 100px;
-    display: flex;
-    gap: 10px;
-}
-.Card{
-    border: 4px solid rgba(0, 0, 0, 0.057);
-    border-radius: 12px;
-    border-top-color: rgb(222, 189, 8);
-    border-top-left-radius:30px ;
-    border-top-width: 5px;
-    padding: 20px 70px;
-    width: 30%;
-    background-color:whitesmoke;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-}
-.Card p{
-    color: gray;
-    font-size: 20px;
-}
-.Card button{
-    border: 1px solid rgb(25, 79, 49);
-    padding: 10px;
-    border-radius: 8px;
-    width: 170px;
-}
-.Card a{
-    text-decoration: none;
-    font-size:17px;
-    color: rgb(25, 79, 49);
-}
-.Card button:hover{
-    background-color: rgb(25, 79, 49);
-    border-radius: 5px;
-    transition: 0.1s;
-    
-}
-.Card a:hover{
-    color: white;
-    transition: 0.01s;
-}
-.regCourses{
-    grid-column: 2 / -1;
-    grid-row: 3;
-    position:relative;
-    left: 30px;
-    top: 120px;
-    border: 3px solid rgba(0, 0, 0, 0.057);
-    border-radius: 20px;
-    padding: 25px;
-    width: 92%;
-    background-color: whitesmoke;
-    font-family:Verdana, Geneva, Tahoma, sans-serif;
-    
-}
-.regCourses p{
-    font-size: 20px;
-    margin: 30px 0px 0px 5px;
-    color:rgb(26, 88, 54) ;
-    font-weight: bold;
-}
-.regTable{
-    grid-column: 2 / -1;
-    width: 96%;
-    
-}
-.regTable tr{
-    border-bottom: 2px solid rgba(128, 128, 128, 0.639);
-    display: flex;
-    padding: 25px;
-    gap: 30px;
-    justify-content: space-around;
-    font-size: 15px;
-    text-align: left;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: rgb(13, 17, 23);
+  --card: rgb(22, 27, 34);
+  --text: rgb(230, 237, 243);
+  --muted: rgb(139, 148, 158);
+  --primary: rgb(47, 129, 247);
+  --heading: rgb(240, 246, 252);
+  --link: rgb(88, 166, 255);
+  --sidebar-bg: rgb(1, 4, 9);
+  --sidebar-text: rgb(201, 209, 217);
+  --logo-shadow: rgba(88, 166, 255, 0.35);
+  --border: rgb(48, 54, 61);
+  --input-bg: rgb(13, 17, 23);
+  --input-border: rgb(60, 67, 76);
+  --btn-bg: rgb(40, 46, 54);
+  --btn-soft: rgb(33, 38, 45);
+  --track: rgba(255, 255, 255, 0.12);
+  --accent: rgb(35, 134, 54);
+  --accent-hover: rgb(46, 160, 67);
+  --accent-border: rgb(46, 160, 67);
+  --accent-text: white;
+  --focus: rgb(88, 166, 255);
+  --danger: rgb(218, 54, 51);
+  --danger-text: rgb(255, 123, 114);
+  --danger-soft: rgba(248, 81, 73, 0.15);
+  --success-soft: rgba(46, 160, 67, 0.2);
+  --icon-bg: rgb(230, 237, 243);
+  --course-bg: rgb(23, 49, 82);
+  --course-text: rgb(180, 215, 255);
+  --course-border: rgb(56, 139, 253);
+  --grid-line: rgb(54, 61, 70);
+  --head-bg: rgb(28, 33, 40);
+  --cell-alt: rgba(255, 255, 255, 0.025);
+  --cell-hover: rgba(255, 255, 255, 0.07);
 }
 
-.dropbtn{
-    background-color: rgb(177, 5, 5);
-    border-radius: 10px;
-    padding: 7px;
-    border:none;
-
-}
-.dropbtn a{
-    text-decoration: none;
-    font-size:15px;
-    color: white;
-}
-.dropbtn:hover{
-    scale: 1.1;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/*  course details page */
-.content{
-    grid-column: 2 / -1;
-    display: flex;
-    flex-direction: column;
-    margin: 40px 30px;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+html {
+  overflow-x: clip;
 }
-.back{
-    color:black;
-    font-size: 20px;
-    margin: 15px 20px;
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
 }
-.back:hover{
-    color:gray ;
+
+button,
+.sideLink,
+.card-link-btn,
+.Dbtn,
+.Rbtn,
+.dropbtn {
+  cursor: pointer;
 }
-.courseName{
-    font-size: 40px;
-    font-weight: 10px;
-    color: rgb(31, 75, 51);
-    margin:30px 20px ;
+
+::placeholder {
+  color: var(--muted);
 }
-.descripCard{
-    border: 4px solid rgb(31, 75, 51);
-    border-radius: 20px;
-    background-color: whitesmoke;
-    padding: 20px;
+
+/* Auth Page */
+.auth-container {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr);
+  max-width: 1280px;
+  min-height: calc(100vh - 110px);
+  margin: var(--gap) auto;
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
+
+.sideSec {
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 3px solid var(--primary);
+}
+
+.gen-logo {
+  display: inline-block;
+  text-decoration: none;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: bold;
+  color: var(--sidebar-text);
+  text-shadow: 2px 2px 1px var(--logo-shadow);
+  margin-bottom: 24px;
+}
+
+.sideCont h1 {
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  line-height: 1.2;
+  color: var(--sidebar-text);
+}
+
+.sideCont p {
+  margin-top: 16px;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--sidebar-text);
+}
+
+.formSec {
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-view {
+  animation: authFadeIn 0.25s ease;
+}
+
+.auth-view[hidden] {
+  display: none;
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.formSec h1 {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  color: var(--heading);
+  margin-bottom: 20px;
+}
+
+.logForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.logForm label {
+  font-size: 0.92rem;
+  font-weight: bold;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.logForm input,
+.roleSel {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
+}
+
+.logForm input:focus,
+.roleSel:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.log-btn {
+  margin-top: 14px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border: 2px solid var(--accent-border);
+  border-radius: 10px;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.log-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: var(--accent-hover);
+}
+
+.regLink {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.switch-auth-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.switch-auth-btn:hover {
+  color: var(--heading);
+}
+
+.is-invalid {
+  border-color: var(--danger) !important;
+}
+
+.is-hidden,
+[hidden] {
+  display: none !important;
+}
+
+button:disabled,
+.btn-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1680px;
+  margin: 24px auto var(--gap);
+  padding: 20px 24px;
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.container + .site-footer {
+  margin-left: calc(clamp(170px, 20vw, 260px) + 20px + var(--gap));
+  margin-right: var(--gap);
+}
+
+/* Admin Dashboard Page */
+.admin-main {
+  grid-column: 2;
+  margin: 40px var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.dashHeader h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--heading);
+}
+
+.dashHeader p {
+  margin-top: 8px;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--muted);
+}
+
+.add-course-sec,
+.admin-card {
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.add-course-sec h2,
+.admin-card h2 {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  color: var(--heading);
+  margin-bottom: 18px;
+}
+
+.add-course-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  color: var(--text);
+  background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.admin-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.add-course-btn {
+  padding: 11px 20px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border: 2px solid var(--accent-border);
+  border-radius: 10px;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.add-course-btn:hover {
+  transform: translateY(-1px);
+  background-color: var(--accent-hover);
+}
+
+.cancel-edit-btn {
+  padding: 11px 18px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--text);
+  background-color: var(--btn-bg);
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
+}
+
+.admin-dash-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status-active {
+  background-color: var(--success-soft);
+  color: var(--heading);
+}
+
+.status-inactive {
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+/* Student Dashboard */
+.container {
+  display: grid;
+  grid-template-columns: clamp(170px, 20vw, 260px) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+}
+
+.sidebar {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  position: sticky;
+  top: 10px;
+  height: calc(100vh - 20px);
+  margin: 10px;
+  padding: 1px;
+  background-color: var(--sidebar-bg);
+  border: 3px solid var(--primary);
+  border-radius: 10px;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+}
+
+.sidebar li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  text-align: center;
+}
+
+.sidebar li a {
+  text-decoration: none;
+  color: var(--sidebar-text);
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+.logo {
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  text-shadow: 2px 2px 1px var(--logo-shadow);
+  color: var(--sidebar-text);
+  width: 100%;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+.sideLink {
+  font-size: clamp(1rem, 1.8vw, 1.7rem);
+  transition: background-color 0.1s, color 0.1s;
+}
+
+.sideLink:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.welcome {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 50px var(--gap) 0;
+  font-family: sans-serif;
+}
+
+.welcome h1 {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+
+.welcome p {
+  margin-top: 15px;
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.SumCards {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 40px var(--gap) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.Card {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px clamp(16px, 3vw, 40px);
+  background-color: var(--card);
+  border: 4px solid var(--border);
+  border-radius: 12px;
+  border-top-color: var(--accent);
+  border-top-left-radius: 30px;
+  border-top-width: 5px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.Card p {
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+}
+
+.Card h2 {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.card-link-btn {
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+  max-width: 170px;
+  padding: 10px;
+  background-color: var(--btn-bg);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: clamp(0.85rem, 1.5vw, 1.06rem);
+  color: var(--link);
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.card-link-btn:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.regCourses {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 30px var(--gap) 40px;
+  padding: 25px;
+  overflow-x: auto;
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 20px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.regCourses p {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  margin: 10px 0 20px;
+  color: var(--heading);
+  font-weight: bold;
+  text-align: center;
+}
+
+.regTable {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+}
+
+.regTable th,
+.regTable td {
+  padding: clamp(10px, 2vw, 22px) clamp(8px, 1.5vw, 15px);
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  text-align: left;
+  border-bottom: 2px solid var(--grid-line);
+}
+
+.dropbtn {
+  background-color: var(--danger);
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 8px 14px;
+  border: none;
+  font-size: clamp(0.8rem, 1.4vw, 0.92rem);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.dropbtn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+/* Course Details Page */
+.content {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  margin: 40px var(--gap);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.back {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--text);
+  font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+  margin: 15px clamp(5px, 2vw, 20px);
+}
+
+.back:hover {
+  color: var(--muted);
+}
+
+.courseName {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--heading);
+  margin: 25px clamp(5px, 2vw, 20px);
+  overflow-wrap: anywhere;
+}
+
+.descripCard {
+  padding: 20px;
+  background-color: var(--card);
+  border: 4px solid var(--primary);
+  border-radius: 20px;
+}
+
 .descripPart {
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 5px;
-    font-size: 20px;
-}
-.descripCard button{
-    margin:0 10px 10px 800px;
-    background-color: goldenrod;
-    padding: 15px;
-    border-radius: 15px;
-    border: 2px solid rgb(31, 75, 51);
-    
-}
-.descripCard button a{
-    text-decoration: none;
-    color: white;
-    font-size: 17px;
-}
-.descripCard button:hover{
-    scale: 1.1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 5px;
+  text-align: left;
+  font-size: clamp(0.9rem, 1.6vw, 1.25rem);
 }
 
-
-/* courses list page */
-.header{
-    grid-column: 2 / -1;
-    margin: 50px 30px;
-    padding: 10px;
-
+.descripPart h3 {
+  font-size: 1.05em;
 }
-.headBars{
-    display: flex;
-    gap: 15px;
-    align-items: center;
 
+.descripPart p {
+  overflow-wrap: anywhere;
 }
+
+.progressBar {
+  flex: 1 1 120px;
+  max-width: 300px;
+  height: 14px;
+  background-color: var(--track);
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 0;
+  background-color: var(--accent);
+  transition: width 0.3s;
+}
+
+.descripCard button {
+  margin: 14px 12px 4px;
+  padding: 13px 20px;
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border: 2px solid var(--accent-border);
+  border-radius: 14px;
+  font-size: clamp(0.88rem, 1.5vw, 1.02rem);
+  font-weight: bold;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.descripCard button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: var(--accent-hover);
+}
+
+/* Courses List Page */
+.header {
+  grid-column: 2;
+  margin: 40px var(--gap);
+}
+
+.header h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.headBars {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
 .headBars input {
-    margin: 30px 10px;
-    padding:10px 20px;
-    width: 65%;
-    border: 2px solid rgb(91, 91, 91);
-    border-radius: 10px;
-}
-.filter{
-    margin: 30px 10px;
-    padding:10px 20px;
-    color: gray;
-    width: 25%;
-    border: 2px solid rgb(91, 91, 91);
-    border-radius: 10px;
-}
-.filter option{
-    font-size: 17px;
-    color:rgb(31, 75, 51) ;
-    background-color: rgba(233, 233, 208, 0.39);
-    border-radius: 15px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 20px;
+  color: var(--text);
+  background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
 }
 
-.coursesList{
-    border: 3px solid rgba(0, 0, 0, 0.057);
-    border-radius: 20px;
-    padding: 25px;
-    width: 92%;
-    background-color: whitesmoke;
-    font-family:Verdana, Geneva, Tahoma, sans-serif;
-    
+.filter {
+  flex: 0 0 25%;
+  min-width: 0;
+  padding: 10px 20px;
+  color: var(--muted);
+  background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
 }
-.coursesList thead{
-    color: grey;
+
+.headBars input:focus,
+.filter:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
 }
-.Dbtn{
-    background-color: antiquewhite;
-    border: 2px solid rgb(31, 75, 51);
-    border-radius: 10px;
-    padding: 10px;
+
+.filter option {
+  font-size: 17px;
+  color: var(--text);
+  background-color: var(--input-bg);
 }
-.coursesList button a{
-    text-decoration: none;
-    color:rgb(31, 75, 51) ;
-    font-size: 15px;
+
+.coursesList {
+  padding: 25px;
+  overflow-x: auto;
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 20px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
-.Rbtn{
-    background-color: goldenrod;
-    border: 2px solid rgb(31, 75, 51);
-    border-radius: 10px;
-    padding: 10px; 
+
+.coursesList .regTable {
+  min-width: 600px;
 }
-.coursesList button:hover{
-    scale: 1.1;
+
+.coursesList thead {
+  color: var(--muted);
+}
+
+.coursesList td:last-child {
+  white-space: nowrap;
+}
+
+.coursesList td button + button,
+.coursesList td a + button {
+  margin-left: 6px;
+}
+
+.Dbtn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 9px 14px;
+  color: var(--link);
+  background-color: var(--btn-soft);
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  font-size: clamp(0.78rem, 1.4vw, 0.92rem);
+  font-weight: bold;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.Rbtn {
+  display: inline-block;
+  padding: 9px 14px;
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border: 2px solid var(--accent-border);
+  border-radius: 10px;
+  font-size: clamp(0.78rem, 1.4vw, 0.92rem);
+  font-weight: bold;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.Dbtn:hover,
+.Rbtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.Rbtn:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.message {
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.message.success {
+  background-color: rgb(212, 237, 218);
+  color: rgb(21, 87, 36);
+}
+
+.message.error {
+  background-color: rgb(248, 215, 218);
+  color: rgb(114, 28, 36);
+}
+
+.contact p {
+  margin: 3px 0;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-icon img {
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  object-fit: contain;
+  background-color: var(--icon-bg);
+  border-radius: 50%;
+}
+
+.copyright {
+  width: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+/* Weekly Schedule Page */
+.weekSched {
+  grid-column: 2;
+  margin: 40px var(--gap);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.schedHead h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--heading);
+}
+
+.schedHead p {
+  margin-top: 8px;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  color: var(--muted);
+}
+
+.schedule {
+  margin-top: 24px;
+  padding: 25px;
+  overflow-x: auto;
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 20px;
+}
+
+.schedTable {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.thead-sched th {
+  padding: 16px 12px;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  color: var(--heading);
+  background-color: var(--head-bg);
+  text-align: center;
+  border-bottom: 2px solid var(--grid-line);
+}
+
+.thead-sched th:first-child {
+  border-top-left-radius: 10px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.thead-sched th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.tbody-sched td {
+  padding: 16px 12px;
+  height: 76px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+  border-bottom: 1px solid var(--grid-line);
+  border-right: 1px solid var(--grid-line);
+  transition: background-color 0.15s ease;
+}
+
+.tbody-sched td:last-child {
+  border-right: none;
+}
+
+.tbody-sched tr:nth-child(even) td:not(.sched-course):not(.sched-conflict):not(.timeTD) {
+  background-color: var(--cell-alt);
+}
+
+.tbody-sched td:not(.sched-course):not(.sched-conflict):not(.timeTD):hover {
+  background-color: var(--cell-hover);
+}
+
+.timeTD {
+  font-weight: bold;
+  color: var(--heading);
+  white-space: nowrap;
+  background-color: var(--card);
+  position: sticky;
+  left: 0;
+}
+
+.sched-cell {
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.tbody-sched td.sched-course {
+  background-color: var(--course-bg);
+  background-clip: padding-box;
+  color: var(--course-text);
+  font-weight: bold;
+  border-radius: 10px;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--course-border);
+}
+
+.sched-course-code {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.sched-course-name {
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 3px;
+  opacity: 0.9;
+}
+
+.tbody-sched td.sched-conflict {
+  background-color: var(--danger-soft) !important;
+  background-clip: padding-box;
+  color: var(--danger-text) !important;
+  border-radius: 10px;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--danger) !important;
+  font-weight: bold;
+}
+
+@media (max-width: 950px) {
+  :root {
+    --gap: 20px;
+  }
+
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .container + .site-footer {
+    margin-left: var(--gap);
+    margin-right: var(--gap);
+  }
+
+  .sidebar,
+  .welcome,
+  .SumCards,
+  .regCourses,
+  .header,
+  .content,
+  .weekSched,
+  .admin-main {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .sidebar li {
+    flex: 1 1 auto;
+    padding: 8px 5px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .sideLink {
+    font-size: clamp(0.85rem, 3vw, 1rem);
+  }
+
+  .welcome {
+    margin-top: 30px;
+  }
+
+  .headBars {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .headBars input,
+  .filter {
+    flex: none;
+    width: 100%;
+  }
+
+  .auth-container {
+    grid-template-columns: minmax(0, 1fr);
+    margin: var(--gap);
+    min-height: auto;
+  }
+
+  .sideSec {
+    padding: 18px 20px;
+    border-right: none;
+    border-bottom: 3px solid var(--primary);
+  }
+
+  .gen-logo {
+    margin-bottom: 6px;
+    font-size: 1.5rem;
+  }
+
+  .sideCont h1 {
+    font-size: 1.1rem;
+  }
+
+  .sideCont p {
+    display: none;
+  }
+
+  .formSec {
+    padding: 24px 20px;
+  }
+
+  .weekSched,
+  .admin-main {
+    margin: 28px var(--gap) 36px;
+  }
+
+  .schedule,
+  .add-course-sec,
+  .admin-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .schedTable {
+    min-width: 540px;
+  }
+
+  .tbody-sched td {
+    height: 64px;
+    padding: 10px 8px;
+  }
+
+  .admin-courses td:last-child {
+    white-space: nowrap;
+  }
+
+  .admin-courses td button + button {
+    margin-left: 6px;
+  }
+}
+
+@media (max-width: 500px) {
+  :root {
+    --gap: 15px;
+  }
+
+  .sidebar li:first-child {
+    display: none;
+  }
+
+  .regCourses,
+  .coursesList {
+    padding: 12px;
+  }
+
+  .descripCard {
+    padding: 12px;
+  }
+
+  .descripPart {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .progressBar {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .descripCard button {
+    margin: 15px 0 5px;
+    padding: 10px 14px;
+  }
+
+  .weekSched,
+  .admin-main {
+    margin: 20px var(--gap) 28px;
+    gap: 20px;
+  }
+
+  .schedule,
+  .add-course-sec,
+  .admin-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .add-course-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .admin-form-actions {
+    flex-direction: column;
+  }
+
+  .admin-form-actions button {
+    width: 100%;
+  }
+
+  .sideCont h1 {
+    font-size: 1rem;
+  }
+
+  .formSec h1 {
+    font-size: 1.15rem;
+  }
+
+  .site-footer,
+  .container + .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 18px var(--gap) var(--gap);
+    padding: 16px;
+  }
+}
+
+@media (max-width: 300px) {
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .sidebar li {
+    padding: 7px 2px;
+    min-width: 0;
+  }
+
+  .sideLink {
+    font-size: clamp(0.65rem, 3vw, 0.85rem);
+    overflow-wrap: anywhere;
+  }
 }

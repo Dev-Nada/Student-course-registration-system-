@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENROLLY - Dashboard</title>
+    <link rel="stylesheet" href="style1.css" />
+    <script src="java.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <ul class="sidebar">
+        <li class="logo">ENROLLY</li>
+        <li><a class="sideLink" href="dashboard.html">Dashboard</a></li>
+        <li><a class="sideLink" href="coursesList.html">Courses</a></li>
+        <li><a class="sideLink" href="weeklySched.html">My Schedule</a></li>
+        <li><a class="sideLink" href="#" id="logoutBtn">Logout</a></li>
+        <li><a class="sideLink" href="#" id="themeToggle">Dark Mode</a></li>
+      </ul>
+
+      <div class="welcome">
+        <h1>WELCOME BACK, <span id="studentName">STUDENT</span>!</h1>
+        <p>Here is your semester at a glance.</p>
+      </div>
+      <div class="SumCards">
+        <div class="Card">
+          <p class="discrip">Browse</p>
+          <h2>Course list</h2>
+          <a class="card-link-btn" href="coursesList.html">Browse Courses</a>
+        </div>
+        <div class="Card">
+          <p class="discrip">My Courses</p>
+          <h2 id="courseCount">0 Courses</h2>
+          <a class="card-link-btn" href="#regCourses">View Courses</a>
+        </div>
+        <div class="Card">
+          <p class="discrip">This Week</p>
+          <h2>Schedule</h2>
+          <a class="card-link-btn" href="weeklySched.html">View Schedule</a>
+        </div>
+      </div>
+      <div class="regCourses" id="regCourses">
+        <p>Registered Courses</p>
+        <table class="regTable">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Course</th>
+              <th>Hours</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="myCoursesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

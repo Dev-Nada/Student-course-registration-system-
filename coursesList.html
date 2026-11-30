@@ -1,80 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style1.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENROLLY - Courses</title>
+    <link rel="stylesheet" href="style1.css" />
+    <script src="java.js" defer></script>
+  </head>
+  <body>
     <div class="container">
-        <div class="sidebar">
-            <li> <a class="logo" href="#"> ENROLLY</a></li> 
-            <li><a class="sideLink" href="#"> Dashboard</a></li>
-            <li><a class="sideLink" href="#"> Courses</a></li>
-            <li><a class="sideLink" href="#"> My Schedule</a></li>
-            <li><a class="sideLink" href="#"> Profile</a></li>
+      <ul class="sidebar">
+        <li class="logo">ENROLLY</li>
+        <li><a class="sideLink" href="dashboard.html">Dashboard</a></li>
+        <li><a class="sideLink" href="coursesList.html">Courses</a></li>
+        <li><a class="sideLink" href="weeklySched.html">My Schedule</a></li>
+        <li><a class="sideLink" href="#" id="logoutBtn">Logout</a></li>
+        <li><a class="sideLink" href="#" id="themeToggle">Dark Mode</a></li>
+      </ul>
+      <div class="header">
+        <h1>Available Courses</h1>
+        <div class="headBars">
+          <input type="search" id="searchInput" placeholder="Search by course name or code..." />
+          <select class="filter" id="filterSelect">
+            <option value="">ALL COURSES</option>
+            <option value="cs">Computer Science</option>
+            <option value="ai">Artificial Intelligence</option>
+            <option value="it">Information Technology</option>
+            <option value="is">Information Systems</option>
+            <option value="gen">General</option>
+          </select>
         </div>
-        <div class="header">
-            <h1>Available Courses</h1>
-            <div class="headBars">
-                <input type="search" placeholder="Search by course name or code...">
-                <select class="filter">
-                    <option value="">ALL COURSES</option>
-                    <option value="cs">Computer Science</option>
-                    <option value="ai">Artifitial </option>
-                    <option value="it">Information Technology</option>
-                    <option value="is">Information System</option>
-                </select>
-            </div>
-            <div class="coursesList">
-                <table class="regTable">
-                    <thead>
-                        <tr>
-                            <th>Code</th>
-                            <th>Course</th>
-                            <th>Hours</th>
-                            <th>Capacity</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>CS201</td>
-                            <td>Data Structures</td>
-                            <td>3 h</td>
-                            <td>12 seats left</td>
-                            <td><button class="Dbtn"><a href="#">Details</a></button>
-                                <button class="Rbtn"><a href="#">Register</a></button></td>
-                        </tr>
-                        <tr>
-                            <td>CS230</td>
-                            <td>Databases</td>
-                            <td>3h</td>
-                            <td>4 seats left</td>
-                            <td><button class="Dbtn"><a href="#">Details</a></button>
-                                <button class="Rbtn"><a href="#">Register</a></button></td>
-                        </tr>
-                        <tr>
-                            <td>MA210</td>
-                            <td>Linear Algebra</td>
-                            <td>3h</td>
-                            <td>20 seats left</td>
-                            <td><button class="Dbtn"><a href="#">Details</a></button>
-                                <button class="Rbtn"><a href="#">Register</a></button></td>
-                        </tr>
-                        <tr>
-                            <td>EN101</td>
-                            <td>technical writing</td>
-                            <td>2h</td>
-                            <td>0 seats left</td>
-                            <td><button class="Dbtn"><a href="#">Details</a></button>
-                                <button class="Rbtn"><a href="#">Register</a></button></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="message" id="message" hidden></div>
+        <div class="coursesList">
+          <table class="regTable">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course</th>
+                <th>Hours</th>
+                <th>Seats</th>
+                <th>Option</th>
+              </tr>
+            </thead>
+            <tbody id="coursesBody"></tbody>
+          </table>
         </div>
-
+      </div>
     </div>
-</body>
+  </body>
 </html>

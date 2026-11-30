@@ -3,64 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style2.css">
+    <title>ENROLLY - Course Details</title>
+    <link rel="stylesheet" href="style1.css">
+    <script src="java.js" defer></script>
 </head>
 <body>
     <div class="container">
-        <div class="sidebar">
-            <li> <a class="logo" href="#"> ENROLLY</a></li> 
-            <li><a class="sideLink" href="#"> Dashboard</a></li>
-            <li><a class="sideLink" href="#"> Courses</a></li>
-            <li><a class="sideLink" href="#"> My Schedule</a></li>
-            <li><a class="sideLink" href="#"> Profile</a></li>
-        </div>
+        <ul class="sidebar">
+            <li class="logo">ENROLLY</li>
+            <li><a class="sideLink" href="dashboard.html">Dashboard</a></li>
+            <li><a class="sideLink" href="coursesList.html">Courses</a></li>
+            <li><a class="sideLink" href="weeklySched.html">My Schedule</a></li>
+            <li><a class="sideLink" href="#" id="logoutBtn">Logout</a></li>
+            <li><a class="sideLink" href="#" id="themeToggle">Dark Mode</a></li>
+        </ul>
         <div class="content">
             <div>
-                <p class="back">← Back to Courses</p>
+                <a class="back" href="coursesList.html">← Back to Courses</a>
                 <div class="courseName">
-                    <p>CS230</p>
-                    <p>Databases</p>
+                    <p id="courseCode"></p>
+                    <p id="courseTitle"></p>
                 </div>
             </div>
 
             <div class="descripCard">
                 <div class="descripPart">
-                    <h2>Description:</h2> 
-                    <p>Introduction to database management systems, data organization, SQL queries, and database design.</p>
+                    <h3>Description:</h3>
+                    <p id="courseDescription"></p>
                 </div>
                 <div class="descripPart">
-                    <h2>Prerequisites:</h2>
-                    <p>CS201</p>
-                    <p>CS101</p>
+                    <h3>Prerequisites:</h3>
+                    <p id="coursePrereq"></p>
                 </div>
                 <div class="descripPart">
-                    <h2>Instructor and time:</h2>
-                    <p>Dr. Ahmed Mohamed · Sunday, 10:00 AM · Room B204</p>
+                    <h3>Instructor and time:</h3>
+                    <p id="courseInstructor"></p>
                 </div>
                 <div class="descripPart">
-                    <h2>Cridit Hours:</h2>
-                    <p>3 h</p>
+                    <h3>Credit Hours:</h3>
+                    <p id="courseHours"></p>
                 </div>
                 <div class="descripPart">
-                    <h2>Course Capacity:</h2>
-                    <p>60 Students</p>
+                    <h3>Course Capacity:</h3>
+                    <p id="courseCapacity"></p>
                 </div>
                 <div class="descripPart">
-                    <h2>Available Seats:</h2>
-                    <p>5</p>
+                    <h3>Available Seats:</h3>
+                    <p id="courseSeats"></p>
                 </div>
                 <div class="descripPart">
-                    <h2>Enrollment Progress:</h2>
-                    <p> Progress Bar</p>
+                    <h3>Enrollment Progress:</h3>
+                    <div class="progressBar"><div class="progressFill" id="progressFill"></div></div>
+                    <p id="progressText"></p>
                 </div>
-                <button><a href="#">Register For This Course</a></button>
+                <div class="message" id="message" hidden></div>
+                <button type="button" id="registerBtn">Register For This Course</button>
             </div>
-
         </div>
-        
-        
-        
     </div>
 </body>
 </html>

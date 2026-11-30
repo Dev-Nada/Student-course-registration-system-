@@ -1,103 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style2.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENROLLY - Admin Dashboard</title>
+  <link rel="stylesheet" href="style1.css" />
+  <script src="java.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <div class="sidebar">
-            <li> <a class="logo" href="#"> ENROLLY</a></li> 
-            <li><a class="sideLink" href="#"> Dashboard</a></li>
-            <li><a class="sideLink" href="#"> Courses</a></li>
-            <li><a class="sideLink" href="#"> students</a></li>
-            <li><a class="logout" href="#"> logout</a></li>
-        </div>
-        <div class="dashHeader">
-            <h1>Admin Dashboard</h1>
-        </div>
-        <section class="add-course-sec">
-            <h3>Add Course</h3>
-            <form action="form.php" method="post" class="add-course-form">
-                <label for="code">Code</label>
-                <input type="number" id="code" required>
+  <div class="container">
+    <ul class="sidebar">
+      <li class="logo">ENROLLY</li>
+      <li><a class="sideLink" href="admin.html">Dashboard</a></li>
+      <li><a class="sideLink" href="#coursesSection">Courses</a></li>
+      <li><a class="sideLink" href="#studentsSection">Students</a></li>
+      <li><a class="sideLink" href="#" id="logoutBtn">Logout</a></li>
+      <li><a class="sideLink" href="#" id="themeToggle">Dark Mode</a></li>
+    </ul>
 
-                <label for="name2">Full Name</label>
-                <input type="text" id="name2" required>
+    <div class="admin-main">
+      <div class="dashHeader">
+        <h1>Admin Dashboard</h1>
+        <p>Manage courses, schedules, prerequisites, and student registrations</p>
+      </div>
 
-                <label for="hours">Hours</label>
-                <input type="number" id="hours" >
+      <div class="message" id="adminMessage" hidden></div>
 
-                <label for="cap">Capacity</label>
-                <input type="number" id="cap" >
-            </form>
-            <button class="add-course-btn"><a href="#">Add Course</a></button>
-        </section>
-        <Section class="admin-dash-sec">
-            <div class="admin-dash-tables">
-                <table class="admin-courses">
-                    <thead>
-                        <tr>
-                            <th>Code</th>
-                            <th>Name</th>
-                            <th>Capacity</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>CS201</td>
-                            <td>Data Structures</td>
-                            <td>40</td>
-                            <td><button class="Dbtn"><a href="#">Edit</a></button>
-                                <button class="Rbtn"><a href="#">Delete</a></button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>CS230</td>
-                            <td>Databases</td>
-                            <td>40</td>
-                            <td><button class="Dbtn"><a href="#">Edit</a></button>
-                                <button class="Rbtn"><a href="#">Delete</a></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table class="std-reg">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Student</th>
-                            <th>Registered</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>20250000</td>
-                            <td>Omar Ahmed</td>
-                            <td>5 courses</td>
-                        </tr>
-                    </tbody>
-                </table>
+      <section class="add-course-sec" id="addCourseSection">
+        <h2 id="courseFormTitle">Add Course</h2>
+        <form id="courseForm" class="add-course-form" novalidate>
+          <input type="hidden" id="editingCourseId" value="" />
+
+          <div class="form-field">
+            <label for="courseCodeInput">Course Code</label>
+            <input type="text" id="courseCodeInput" placeholder="e.g. CS201" required />
+          </div>
+
+          <div class="form-field">
+            <label for="courseTitleInput">Course Name</label>
+            <input type="text" id="courseTitleInput" placeholder="e.g. Data Structures" required />
+          </div>
+
+          <div class="form-field">
+            <label for="courseDeptInput">Department</label>
+            <select id="courseDeptInput">
+              <option value="cs">Computer Science</option>
+              <option value="ai">Artificial Intelligence</option>
+              <option value="it">Information Technology</option>
+              <option value="is">Information Systems</option>
+              <option value="gen">General</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="courseHoursInput">Credit Hours</label>
+            <input type="number" id="courseHoursInput" min="1" max="6" placeholder="3" required />
+          </div>
+
+          <div class="form-field">
+            <label for="courseCapInput">Capacity</label>
+            <input type="number" id="courseCapInput" min="1" max="500" placeholder="40" required />
+          </div>
+
+          <div class="form-field">
+            <label for="coursePrereqInput">Prerequisites (Codes)</label>
+            <input type="text" id="coursePrereqInput" placeholder="e.g. CS101, MA102" />
+          </div>
+
+          <div class="form-field">
+            <label for="courseScheduleInput">Schedule Slot</label>
+            <input type="text" id="courseScheduleInput" placeholder="e.g. Sun/Tue 09:00" />
+          </div>
+
+          <div class="form-field">
+            <label for="courseStatusInput">Status</label>
+            <select id="courseStatusInput">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="admin-form-actions">
+            <button type="submit" class="add-course-btn" id="saveCourseBtn">Save Course</button>
+            <button type="button" class="cancel-edit-btn" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-dash-sec">
+        <div class="admin-dash-tables">
+          <div class="admin-card" id="coursesSection">
+            <h2>Courses Management</h2>
+            <div class="table-wrap">
+              <table class="regTable admin-courses" id="adminCoursesTable">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Hours</th>
+                    <th>Seats</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCoursesBody"></tbody>
+              </table>
             </div>
-        </Section>
+          </div>
+
+          <div class="admin-card" id="studentsSection">
+            <h2>Student Registrations Report</h2>
+            <div class="table-wrap">
+              <table class="regTable std-reg" id="adminStudentsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Registered Courses</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStudentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-    
-</body>
-<footer>
+  </div>
+
+  <footer class="site-footer">
     <div class="contact">
-            <p>Phone: +20 123 456 7890</p>
-            <p> Email: hello@Enrolly.com</p>
-            <p> Help Center: help.Enrolly.com</p>
+      <p>Phone: +20 123 456 7890</p>
+      <p>Email: hello@Enrolly.com</p>
+      <p>Help Center: help.Enrolly.com</p>
     </div>
     <div class="social-icon">
-            <img src="icons\facebook (1).png" >
-            <img src="icons\instagram-circle.png" >
-            <img src="icons\twitter-alt-circle.png" >
-            <img src="icons\whatsapp-circle.png" >
+      <a href="#" aria-label="Facebook"><img src="icons/facebook (1).png" alt="Facebook" /></a>
+      <a href="#" aria-label="Instagram"><img src="icons/instagram-circle.png" alt="Instagram" /></a>
+      <a href="#" aria-label="Twitter"><img src="icons/twitter-alt-circle.png" alt="Twitter" /></a>
+      <a href="#" aria-label="WhatsApp"><img src="icons/whatsapp-circle.png" alt="WhatsApp" /></a>
     </div>
-    <p>© 2026 Enrolly | Student Course Registration System</p>
-</footer>
+    <p class="copyright">© 2026 Enrolly | Student Course Registration System</p>
+  </footer>
+</body>
 </html>

@@ -1,60 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style2.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENROLLY - Sign In or Create Account</title>
+  <link rel="stylesheet" href="style1.css" />
+  <script src="java.js" defer></script>
 </head>
-<body>
-    <div class="container">
-        <div class="sideSec">
-            <div class="sideCont">
-                <a class="gen-logo" href="#"> ENROLLY</a>
-                <h1>Pick Your Courses </h1>
-                <h1>Shape Your Week</h1>
-                <p>Browse Available Courses ,Register in one Click and
-                    Keep Your Weekly Schedule in one Place.</p>
-            </div>
-            
-        </div>
-        <section class="formSec">
-            <h1>Sign in to continue your academic journey</h1>
-            <form action="form.php" method="post" class="logForm">
-                <label for="email">Email</label>
-                <input type="email" id="email" placeholder="you@university.edu" required>
-
-                <label for="password">password</label>
-                <input type="password" id="password" placeholder="Your Email" required>
-
-                <label for="role">Iam a</label>
-                <select class="roleSel">
-                    <option value="">Student</option>
-                    <option value="ad">Admin</option>
-                </select>
-        
-            </form>
-            <button class="log-btn"><a href="#">login</a></button>
-            <div class="regLink">
-                <p>New User?</p>
-                <a href="#">Create an account</a>
-            </div>
-        </section>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="sideSec">
+      <div class="sideCont">
+        <a class="gen-logo" href="index.html">ENROLLY</a>
+        <h1>Pick Your Courses</h1>
+        <h1>Shape Your Week</h1>
+        <p>Browse available courses, register in one click, and keep your weekly schedule in one place.</p>
+      </div>
     </div>
-    
-</body>
-<footer>
+
+    <section class="formSec">
+      <div class="message" id="authMessage" hidden></div>
+
+      <!-- Login Form  -->
+      <div id="loginView" class="auth-view active">
+        <h1>Sign in to continue your academic journey</h1>
+        <form id="loginForm" class="logForm" novalidate>
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@university.edu" required />
+
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+
+          <label for="loginRole">I am </label>
+          <select id="loginRole" class="roleSel">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <button type="submit" class="log-btn" id="loginSubmitBtn">Sign In</button>
+        </form>
+
+        <div class="regLink">
+          <p>New user?</p>
+          <button type="button" class="switch-auth-btn" id="showRegisterBtn" aria-controls="registerView" aria-expanded="false">
+            Create an account
+          </button>
+        </div>
+      </div>
+
+      <!-- Register Form  -->
+      <div id="registerView" class="auth-view" hidden>
+        <h1>Your academic journey starts here</h1>
+        <form id="registerForm" class="logForm" novalidate>
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Enter your full name" required />
+
+          <label for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="+20 1XX XXX XXXX" required />
+
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="you@university.edu" required />
+
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Create a password" required />
+
+          <label for="regRole">Account Type</label>
+          <select id="regRole" class="roleSel">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <button type="submit" class="log-btn" id="registerSubmitBtn">Create Account</button>
+        </form>
+
+        <div class="regLink">
+          <p>Already have an account?</p>
+          <button type="button" class="switch-auth-btn" id="showLoginBtn" aria-controls="loginView" aria-expanded="true">
+            Back to sign in
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
     <div class="contact">
-            <p>Phone: +20 123 456 7890</p>
-            <p> Email: hello@Enrolly.com</p>
-            <p> Help Center: help.Enrolly.com</p>
+      <p>Phone: +20 123 456 7890</p>
+      <p>Email: hello@Enrolly.com</p>
+      <p>Help Center: help.Enrolly.com</p>
     </div>
     <div class="social-icon">
-            <img src="icons\facebook (1).png" >
-            <img src="icons\instagram-circle.png" >
-            <img src="icons\twitter-alt-circle.png" >
-            <img src="icons\whatsapp-circle.png" >
+      <a href="#" aria-label="Facebook"><img src="icons/facebook (1).png" alt="Facebook" /></a>
+      <a href="#" aria-label="Instagram"><img src="icons/instagram-circle.png" alt="Instagram" /></a>
+      <a href="#" aria-label="Twitter"><img src="icons/twitter-alt-circle.png" alt="Twitter" /></a>
+      <a href="#" aria-label="WhatsApp"><img src="icons/whatsapp-circle.png" alt="WhatsApp" /></a>
     </div>
-    <p>© 2026 Enrolly | Student Course Registration System</p>
-</footer>
+    <p class="copyright">© 2026 Enrolly | Student Course Registration System</p>
+  </footer>
+</body>
 </html>
