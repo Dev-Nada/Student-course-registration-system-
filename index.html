@@ -8,65 +8,53 @@
 </head>
 <body>
     <div class="container">
-        <div class="sidebar">
-            <li> <a class="logo" href="#"> ENROLLY</a></li> 
-            <li><a class="sideLink" href="#"> Dashboard</a></li>
-            <li><a class="sideLink" href="#"> Courses</a></li>
-            <li><a class="sideLink" href="#"> My Schedule</a></li>
-            <li><a class="sideLink" href="#"> Profile</a></li>
+        <div class="sideSec">
+            <div class="sideCont">
+                <a class="gen-logo" href="#"> ENROLLY</a>
+                <h1>Pick Your Courses </h1>
+                <h1>Shape Your Week</h1>
+                <p>Browse Available Courses ,Register in one Click and
+                    Keep Your Weekly Schedule in one Place.</p>
+            </div>
+            
         </div>
+        <section class="formSec">
+            <h1>Sign in to continue your academic journey</h1>
+            <form action="form.php" method="post" class="logForm">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@university.edu" required>
 
-        <div class="welcome">
-            <h1>WELCOME BACK , OUR STUDERNT!</h1>
-            <P>Here Is Your Semster at a Glance. </P>
-        </div>
-        <div class="SumCards">
-            <div class="Card">
-                <p class="discrip">Browse</p>
-                <h2>Course list</h2>
-                <button><a href="#">Browse Courses</a></button>
-            </div>
-            <div class="Card">
-                <p class="discrip">Registered</p>
-                <h2>My Courses</h2>
-                <button><a href="#">View courses</a></button>
-            </div>
-            <div class="Card">
-                <p class="discrip">This Week</p>
-                <h2>Weekly Schedule</h2>
-                <button><a href="#">View Schedule</a></button>
-            </div>
-        </div>
-        <div class="regCourses">
-            <p>Registered Courses</p>
-            <table class="regTable">
-                <thead>
-                    <tr>
-                        <th>Code</th>
-                        <th>Course</th>
-                        <th>Hours</th>
-                    </tr>
-                </thead>
+                <label for="password">password</label>
+                <input type="password" id="password" placeholder="Your Email" required>
 
-                <tbody>
-                    <tr>
-                        <td>CS201</td>
-                        <td>Data Structures</td>
-                        <td>3 h</td>
-                        <td><button class="dropbtn"><a href="#">Drop</a></button> </td>
-                    </tr>
-                    <tr>
-                        <td>CS230</td>
-                        <td>Databases</td>
-                        <td>3 h</td>
-                        <td><button class="dropbtn"><a href="#">Drop</a></button></td>
-                    </tr>
+                <label for="role">Iam a</label>
+                <select class="roleSel">
+                    <option value="">Student</option>
+                    <option value="ad">Admin</option>
+                </select>
         
-                </tbody>
-            </table>
-        </div>
+            </form>
+            <button class="log-btn"><a href="#">login</a></button>
+            <div class="regLink">
+                <p>New User?</p>
+                <a href="#">Create an account</a>
+            </div>
+        </section>
     </div>
-
     
 </body>
+<footer>
+    <div class="contact">
+            <p>Phone: +20 123 456 7890</p>
+            <p> Email: hello@Enrolly.com</p>
+            <p> Help Center: help.Enrolly.com</p>
+    </div>
+    <div class="social-icon">
+            <img src="icons\facebook (1).png" >
+            <img src="icons\instagram-circle.png" >
+            <img src="icons\twitter-alt-circle.png" >
+            <img src="icons\whatsapp-circle.png" >
+    </div>
+    <p>© 2026 Enrolly | Student Course Registration System</p>
+</footer>
 </html>

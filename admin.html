@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <li> <a class="logo" href="#"> ENROLLY</a></li> 
+            <li><a class="sideLink" href="#"> Dashboard</a></li>
+            <li><a class="sideLink" href="#"> Courses</a></li>
+            <li><a class="sideLink" href="#"> students</a></li>
+            <li><a class="logout" href="#"> logout</a></li>
+        </div>
+        <div class="dashHeader">
+            <h1>Admin Dashboard</h1>
+        </div>
+        <section class="add-course-sec">
+            <h3>Add Course</h3>
+            <form action="form.php" method="post" class="add-course-form">
+                <label for="code">Code</label>
+                <input type="number" id="code" required>
+
+                <label for="name2">Full Name</label>
+                <input type="text" id="name2" required>
+
+                <label for="hours">Hours</label>
+                <input type="number" id="hours" >
+
+                <label for="cap">Capacity</label>
+                <input type="number" id="cap" >
+            </form>
+            <button class="add-course-btn"><a href="#">Add Course</a></button>
+        </section>
+        <Section class="admin-dash-sec">
+            <div class="admin-dash-tables">
+                <table class="admin-courses">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Capacity</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CS201</td>
+                            <td>Data Structures</td>
+                            <td>40</td>
+                            <td><button class="Dbtn"><a href="#">Edit</a></button>
+                                <button class="Rbtn"><a href="#">Delete</a></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>CS230</td>
+                            <td>Databases</td>
+                            <td>40</td>
+                            <td><button class="Dbtn"><a href="#">Edit</a></button>
+                                <button class="Rbtn"><a href="#">Delete</a></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="std-reg">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Registered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>20250000</td>
+                            <td>Omar Ahmed</td>
+                            <td>5 courses</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </Section>
+    </div>
+    
+</body>
+<footer>
+    <div class="contact">
+            <p>Phone: +20 123 456 7890</p>
+            <p> Email: hello@Enrolly.com</p>
+            <p> Help Center: help.Enrolly.com</p>
+    </div>
+    <div class="social-icon">
+            <img src="icons\facebook (1).png" >
+            <img src="icons\instagram-circle.png" >
+            <img src="icons\twitter-alt-circle.png" >
+            <img src="icons\whatsapp-circle.png" >
+    </div>
+    <p>© 2026 Enrolly | Student Course Registration System</p>
+</footer>
+</html>
