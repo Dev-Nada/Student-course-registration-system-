@@ -1295,3 +1295,155 @@ document.addEventListener("DOMContentLoaded", () => {
   initWeeklySchedulePage();
   initAdminPage();
 });
+
+function showProfileMessage(text, type = "error") {
+  const msgEl = document.getElementById("profileMessage");
+  if (!msgEl) return;
+  msgEl.textContent = text;
+  msgEl.className = `message ${type}`;
+  msgEl.hidden = false;
+}
+
+function hideProfileMessage() {
+  const msgEl = document.getElementById("profileMessage");
+  if (!msgEl) return;
+  msgEl.textContent = "";
+  msgEl.hidden = true;
+}
+
+function renderProfileDetails(user) {
+  const nameEl = document.getElementById("profileNameText");
+  const idEl = document.getElementById("profileIdText");
+  const emailEl = document.getElementById("profileEmailText");
+  const phoneEl = document.getElementById("profilePhoneText");
+
+  if (nameEl) nameEl.textContent = user.name;
+  if (idEl) idEl.textContent = user.id;
+  if (emailEl) emailEl.textContent = user.email;
+  if (phoneEl) phoneEl.textContent = user.phone;
+}
+
+function initProfileCard() {
+  const card = document.getElementById("profileCard");
+  const view = document.getElementById("profileView");
+  const form = document.getElementById("profileForm");
+  const editBtn = document.getElementById("profileEditBtn");
+  const cancelBtn = document.getElementById("profileCancelBtn");
+  const nameInput = document.getElementById("profileNameInput");
+  const phoneInput = document.getElementById("profilePhoneInput");
+  const emailInput = document.getElementById("profileEmailInput");
+  const passwordInput = document.getElementById("profilePasswordInput");
+
+  if (!card || !view || !form) return;
+  if (!editBtn || !cancelBtn) return;
+  if (!nameInput || !phoneInput || !emailInput || !passwordInput) return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser) return;
+
+  const inputs = [nameInput, phoneInput, emailInput, passwordInput];
+
+  function clearInvalid() {
+    inputs.forEach((input) => input.classList.remove("is-invalid"));
+  }
+
+  function showReadOnlyView() {
+    form.hidden = true;
+    view.hidden = false;
+    passwordInput.value = "";
+    clearInvalid();
+  }
+
+  renderProfileDetails(currentUser);
+
+  editBtn.addEventListener("click", () => {
+    const user = getCurrentUser();
+    if (!user) return;
+
+    hideProfileMessage();
+    clearInvalid();
+    nameInput.value = user.name;
+    phoneInput.value = user.phone;
+    emailInput.value = user.email;
+    passwordInput.value = "";
+    view.hidden = true;
+    form.hidden = false;
+    nameInput.focus();
+  });
+
+  cancelBtn.addEventListener("click", () => {
+    hideProfileMessage();
+    showReadOnlyView();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    hideProfileMessage();
+    clearInvalid();
+
+    const user = getCurrentUser();
+    if (!user) return;
+
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
+    const password = passwordInput.value;
+
+    if (!name) {
+      nameInput.classList.add("is-invalid");
+      showProfileMessage("Name cannot be empty.", "error");
+      return;
+    }
+
+    if (!phone) {
+      phoneInput.classList.add("is-invalid");
+      showProfileMessage("Phone cannot be empty.", "error");
+      return;
+    }
+
+    if (!email || !isValidEmail(email)) {
+      emailInput.classList.add("is-invalid");
+      showProfileMessage("Please enter a valid email address.", "error");
+      return;
+    }
+
+    const users = read(KEYS.users, []);
+    const emailTaken = users.some(
+      (u) => u.id !== user.id && u.email.toLowerCase() === email,
+    );
+    if (emailTaken) {
+      emailInput.classList.add("is-invalid");
+      showProfileMessage(
+        "This email is already used by another account.",
+        "error",
+      );
+      return;
+    }
+
+    if (password && password.length < 3) {
+      passwordInput.classList.add("is-invalid");
+      showProfileMessage("Password must be at least 3 characters.", "error");
+      return;
+    }
+
+    const updatedUser = {
+      ...user,
+      name,
+      phone,
+      email,
+      password: password || user.password,
+    };
+
+    syncCurrentUserInUsersList(updatedUser);
+    renderProfileDetails(updatedUser);
+
+    const studentNameEl = document.getElementById("studentName");
+    if (studentNameEl)
+      studentNameEl.textContent = updatedUser.name.toUpperCase();
+
+    showReadOnlyView();
+    showProfileMessage("Profile updated successfully!", "success");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initProfileCard);

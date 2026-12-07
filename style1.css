@@ -221,7 +221,9 @@ button,
   background-color: var(--accent);
   border: 2px solid var(--accent-border);
   border-radius: 10px;
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
 }
 
 .log-btn:hover:not(:disabled) {
@@ -379,7 +381,9 @@ button:disabled,
   background-color: var(--accent);
   border: 2px solid var(--accent-border);
   border-radius: 10px;
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
 }
 
 .add-course-btn:hover {
@@ -476,7 +480,9 @@ button:disabled,
 
 .sideLink {
   font-size: clamp(1rem, 1.8vw, 1.7rem);
-  transition: background-color 0.1s, color 0.1s;
+  transition:
+    background-color 0.1s,
+    color 0.1s;
 }
 
 .sideLink:hover {
@@ -546,7 +552,9 @@ button:disabled,
   text-decoration: none;
   font-size: clamp(0.85rem, 1.5vw, 1.06rem);
   color: var(--link);
-  transition: background-color 0.1s ease, color 0.1s ease;
+  transition:
+    background-color 0.1s ease,
+    color 0.1s ease;
 }
 
 .card-link-btn:hover {
@@ -596,7 +604,9 @@ button:disabled,
   padding: 8px 14px;
   border: none;
   font-size: clamp(0.8rem, 1.4vw, 0.92rem);
-  transition: transform 0.12s ease, opacity 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    opacity 0.15s ease;
 }
 
 .dropbtn:hover {
@@ -683,7 +693,9 @@ button:disabled,
   border-radius: 14px;
   font-size: clamp(0.88rem, 1.5vw, 1.02rem);
   font-weight: bold;
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
 }
 
 .descripCard button:hover:not(:disabled) {
@@ -776,7 +788,9 @@ button:disabled,
   border-radius: 10px;
   font-size: clamp(0.78rem, 1.4vw, 0.92rem);
   font-weight: bold;
-  transition: transform 0.12s ease, opacity 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    opacity 0.15s ease;
 }
 
 .Rbtn {
@@ -788,7 +802,9 @@ button:disabled,
   border-radius: 10px;
   font-size: clamp(0.78rem, 1.4vw, 0.92rem);
   font-weight: bold;
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
 }
 
 .Dbtn:hover,
@@ -913,7 +929,9 @@ button:disabled,
   border-right: none;
 }
 
-.tbody-sched tr:nth-child(even) td:not(.sched-course):not(.sched-conflict):not(.timeTD) {
+.tbody-sched
+  tr:nth-child(even)
+  td:not(.sched-course):not(.sched-conflict):not(.timeTD) {
   background-color: var(--cell-alt);
 }
 
@@ -931,7 +949,9 @@ button:disabled,
 }
 
 .sched-cell {
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
 }
 
 .tbody-sched td.sched-course {
@@ -1186,5 +1206,76 @@ button:disabled,
   .sideLink {
     font-size: clamp(0.65rem, 3vw, 0.85rem);
     overflow-wrap: anywhere;
+  }
+}
+
+.profile-card {
+  min-width: 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.container > .profile-card {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 30px var(--gap) 0;
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.profile-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-row dt {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--muted);
+}
+
+.profile-row dd {
+  font-size: 0.95rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.profile-form .form-field {
+  min-width: 0;
+}
+
+@media (min-width: 951px) {
+  .container:has(> .profile-card) {
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .container > .profile-card ~ .regCourses {
+    grid-row: 4;
+  }
+}
+
+@media (max-width: 950px) {
+  .container > .profile-card {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .profile-details,
+  .profile-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .profile-view .add-course-btn {
+    width: 100%;
   }
 }

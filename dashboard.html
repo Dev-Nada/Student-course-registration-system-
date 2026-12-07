@@ -39,6 +39,88 @@
           <a class="card-link-btn" href="weeklySched.html">View Schedule</a>
         </div>
       </div>
+      <section class="profile-card admin-card" id="profileCard">
+        <h2>My Profile</h2>
+        <div class="message" id="profileMessage" role="status" hidden></div>
+
+        <div class="profile-view" id="profileView">
+          <dl class="profile-details">
+            <div class="profile-row">
+              <dt>Name</dt>
+              <dd id="profileNameText"></dd>
+            </div>
+            <div class="profile-row">
+              <dt>ID</dt>
+              <dd id="profileIdText"></dd>
+            </div>
+            <div class="profile-row">
+              <dt>Email</dt>
+              <dd id="profileEmailText"></dd>
+            </div>
+            <div class="profile-row">
+              <dt>Phone</dt>
+              <dd id="profilePhoneText"></dd>
+            </div>
+          </dl>
+          <button type="button" class="add-course-btn" id="profileEditBtn">
+            Edit Profile
+          </button>
+        </div>
+
+        <form
+          id="profileForm"
+          class="add-course-form profile-form"
+          novalidate
+          hidden
+        >
+          <div class="form-field">
+            <label for="profileNameInput">Name</label>
+            <input
+              type="text"
+              id="profileNameInput"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="profilePhoneInput">Phone</label>
+            <input
+              type="text"
+              id="profilePhoneInput"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="profileEmailInput">Email</label>
+            <input
+              type="email"
+              id="profileEmailInput"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="profilePasswordInput">Password</label>
+            <input
+              type="password"
+              id="profilePasswordInput"
+              placeholder="Leave empty to keep current"
+              autocomplete="new-password"
+            />
+          </div>
+
+          <div class="admin-form-actions">
+            <button type="submit" class="add-course-btn">Save</button>
+            <button type="button" class="cancel-edit-btn" id="profileCancelBtn">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
       <div class="regCourses" id="regCourses">
         <p>Registered Courses</p>
         <table class="regTable">

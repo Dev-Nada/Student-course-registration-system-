@@ -1,146 +1,286 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENROLLY - Admin Dashboard</title>
-  <link rel="stylesheet" href="style1.css" />
-  <script src="java.js" defer></script>
-</head>
-<body>
-  <div class="container">
-    <ul class="sidebar">
-      <li class="logo">ENROLLY</li>
-      <li><a class="sideLink" href="admin.html">Dashboard</a></li>
-      <li><a class="sideLink" href="#coursesSection">Courses</a></li>
-      <li><a class="sideLink" href="#studentsSection">Students</a></li>
-      <li><a class="sideLink" href="#" id="logoutBtn">Logout</a></li>
-      <li><a class="sideLink" href="#" id="themeToggle">Dark Mode</a></li>
-    </ul>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENROLLY - Admin Dashboard</title>
+    <link rel="stylesheet" href="style1.css" />
+    <script src="java.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <ul class="sidebar">
+        <li class="logo">ENROLLY</li>
+        <li><a class="sideLink" href="admin.html">Dashboard</a></li>
+        <li><a class="sideLink" href="#coursesSection">Courses</a></li>
+        <li><a class="sideLink" href="#studentsSection">Students</a></li>
+        <li><a class="sideLink" href="#" id="logoutBtn">Logout</a></li>
+        <li><a class="sideLink" href="#" id="themeToggle">Dark Mode</a></li>
+      </ul>
 
-    <div class="admin-main">
-      <div class="dashHeader">
-        <h1>Admin Dashboard</h1>
-        <p>Manage courses, schedules, prerequisites, and student registrations</p>
-      </div>
-
-      <div class="message" id="adminMessage" hidden></div>
-
-      <section class="add-course-sec" id="addCourseSection">
-        <h2 id="courseFormTitle">Add Course</h2>
-        <form id="courseForm" class="add-course-form" novalidate>
-          <input type="hidden" id="editingCourseId" value="" />
-
-          <div class="form-field">
-            <label for="courseCodeInput">Course Code</label>
-            <input type="text" id="courseCodeInput" placeholder="e.g. CS201" required />
-          </div>
-
-          <div class="form-field">
-            <label for="courseTitleInput">Course Name</label>
-            <input type="text" id="courseTitleInput" placeholder="e.g. Data Structures" required />
-          </div>
-
-          <div class="form-field">
-            <label for="courseDeptInput">Department</label>
-            <select id="courseDeptInput">
-              <option value="cs">Computer Science</option>
-              <option value="ai">Artificial Intelligence</option>
-              <option value="it">Information Technology</option>
-              <option value="is">Information Systems</option>
-              <option value="gen">General</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="courseHoursInput">Credit Hours</label>
-            <input type="number" id="courseHoursInput" min="1" max="6" placeholder="3" required />
-          </div>
-
-          <div class="form-field">
-            <label for="courseCapInput">Capacity</label>
-            <input type="number" id="courseCapInput" min="1" max="500" placeholder="40" required />
-          </div>
-
-          <div class="form-field">
-            <label for="coursePrereqInput">Prerequisites (Codes)</label>
-            <input type="text" id="coursePrereqInput" placeholder="e.g. CS101, MA102" />
-          </div>
-
-          <div class="form-field">
-            <label for="courseScheduleInput">Schedule Slot</label>
-            <input type="text" id="courseScheduleInput" placeholder="e.g. Sun/Tue 09:00" />
-          </div>
-
-          <div class="form-field">
-            <label for="courseStatusInput">Status</label>
-            <select id="courseStatusInput">
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
-            </select>
-          </div>
-
-          <div class="admin-form-actions">
-            <button type="submit" class="add-course-btn" id="saveCourseBtn">Save Course</button>
-            <button type="button" class="cancel-edit-btn" id="cancelEditBtn" hidden>Cancel Edit</button>
-          </div>
-        </form>
-      </section>
-
-      <section class="admin-dash-sec">
-        <div class="admin-dash-tables">
-          <div class="admin-card" id="coursesSection">
-            <h2>Courses Management</h2>
-            <div class="table-wrap">
-              <table class="regTable admin-courses" id="adminCoursesTable">
-                <thead>
-                  <tr>
-                    <th>Code</th>
-                    <th>Name</th>
-                    <th>Hours</th>
-                    <th>Seats</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="adminCoursesBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="admin-card" id="studentsSection">
-            <h2>Student Registrations Report</h2>
-            <div class="table-wrap">
-              <table class="regTable std-reg" id="adminStudentsTable">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Student</th>
-                    <th>Registered Courses</th>
-                  </tr>
-                </thead>
-                <tbody id="adminStudentsBody"></tbody>
-              </table>
-            </div>
-          </div>
+      <div class="admin-main">
+        <div class="dashHeader">
+          <h1>Admin Dashboard</h1>
+          <p>
+            Manage courses, schedules, prerequisites, and student registrations
+          </p>
         </div>
-      </section>
-    </div>
-  </div>
 
-  <footer class="site-footer">
-    <div class="contact">
-      <p>Phone: +20 123 456 7890</p>
-      <p>Email: hello@Enrolly.com</p>
-      <p>Help Center: help.Enrolly.com</p>
+        <section class="profile-card admin-card" id="profileCard">
+          <h2>My Profile</h2>
+          <div class="message" id="profileMessage" role="status" hidden></div>
+
+          <div class="profile-view" id="profileView">
+            <dl class="profile-details">
+              <div class="profile-row">
+                <dt>Name</dt>
+                <dd id="profileNameText"></dd>
+              </div>
+              <div class="profile-row">
+                <dt>ID</dt>
+                <dd id="profileIdText"></dd>
+              </div>
+              <div class="profile-row">
+                <dt>Email</dt>
+                <dd id="profileEmailText"></dd>
+              </div>
+              <div class="profile-row">
+                <dt>Phone</dt>
+                <dd id="profilePhoneText"></dd>
+              </div>
+            </dl>
+            <button type="button" class="add-course-btn" id="profileEditBtn">
+              Edit Profile
+            </button>
+          </div>
+
+          <form
+            id="profileForm"
+            class="add-course-form profile-form"
+            novalidate
+            hidden
+          >
+            <div class="form-field">
+              <label for="profileNameInput">Name</label>
+              <input
+                type="text"
+                id="profileNameInput"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="profilePhoneInput">Phone</label>
+              <input
+                type="text"
+                id="profilePhoneInput"
+                autocomplete="tel"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="profileEmailInput">Email</label>
+              <input
+                type="email"
+                id="profileEmailInput"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="profilePasswordInput">Password</label>
+              <input
+                type="password"
+                id="profilePasswordInput"
+                placeholder="Leave empty to keep current"
+                autocomplete="new-password"
+              />
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="add-course-btn">Save</button>
+              <button
+                type="button"
+                class="cancel-edit-btn"
+                id="profileCancelBtn"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="message" id="adminMessage" hidden></div>
+
+        <section class="add-course-sec" id="addCourseSection">
+          <h2 id="courseFormTitle">Add Course</h2>
+          <form id="courseForm" class="add-course-form" novalidate>
+            <input type="hidden" id="editingCourseId" value="" />
+
+            <div class="form-field">
+              <label for="courseCodeInput">Course Code</label>
+              <input
+                type="text"
+                id="courseCodeInput"
+                placeholder="e.g. CS201"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="courseTitleInput">Course Name</label>
+              <input
+                type="text"
+                id="courseTitleInput"
+                placeholder="e.g. Data Structures"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="courseDeptInput">Department</label>
+              <select id="courseDeptInput">
+                <option value="cs">Computer Science</option>
+                <option value="ai">Artificial Intelligence</option>
+                <option value="it">Information Technology</option>
+                <option value="is">Information Systems</option>
+                <option value="gen">General</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="courseHoursInput">Credit Hours</label>
+              <input
+                type="number"
+                id="courseHoursInput"
+                min="1"
+                max="6"
+                placeholder="3"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="courseCapInput">Capacity</label>
+              <input
+                type="number"
+                id="courseCapInput"
+                min="1"
+                max="500"
+                placeholder="40"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="coursePrereqInput">Prerequisites (Codes)</label>
+              <input
+                type="text"
+                id="coursePrereqInput"
+                placeholder="e.g. CS101, MA102"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="courseScheduleInput">Schedule Slot</label>
+              <input
+                type="text"
+                id="courseScheduleInput"
+                placeholder="e.g. Sun/Tue 09:00"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="courseStatusInput">Status</label>
+              <select id="courseStatusInput">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="add-course-btn" id="saveCourseBtn">
+                Save Course
+              </button>
+              <button
+                type="button"
+                class="cancel-edit-btn"
+                id="cancelEditBtn"
+                hidden
+              >
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-dash-sec">
+          <div class="admin-dash-tables">
+            <div class="admin-card" id="coursesSection">
+              <h2>Courses Management</h2>
+              <div class="table-wrap">
+                <table class="regTable admin-courses" id="adminCoursesTable">
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Name</th>
+                      <th>Hours</th>
+                      <th>Seats</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminCoursesBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-card" id="studentsSection">
+              <h2>Student Registrations Report</h2>
+              <div class="table-wrap">
+                <table class="regTable std-reg" id="adminStudentsTable">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Student</th>
+                      <th>Registered Courses</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminStudentsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
-    <div class="social-icon">
-      <a href="#" aria-label="Facebook"><img src="icons/facebook (1).png" alt="Facebook" /></a>
-      <a href="#" aria-label="Instagram"><img src="icons/instagram-circle.png" alt="Instagram" /></a>
-      <a href="#" aria-label="Twitter"><img src="icons/twitter-alt-circle.png" alt="Twitter" /></a>
-      <a href="#" aria-label="WhatsApp"><img src="icons/whatsapp-circle.png" alt="WhatsApp" /></a>
-    </div>
-    <p class="copyright">© 2026 Enrolly | Student Course Registration System</p>
-  </footer>
-</body>
+
+    <footer class="site-footer">
+      <div class="contact">
+        <p>Phone: +20 123 456 7890</p>
+        <p>Email: hello@Enrolly.com</p>
+        <p>Help Center: help.Enrolly.com</p>
+      </div>
+      <div class="social-icon">
+        <a href="#" aria-label="Facebook"
+          ><img src="icons/facebook (1).png" alt="Facebook"
+        /></a>
+        <a href="#" aria-label="Instagram"
+          ><img src="icons/instagram-circle.png" alt="Instagram"
+        /></a>
+        <a href="#" aria-label="Twitter"
+          ><img src="icons/twitter-alt-circle.png" alt="Twitter"
+        /></a>
+        <a href="#" aria-label="WhatsApp"
+          ><img src="icons/whatsapp-circle.png" alt="WhatsApp"
+        /></a>
+      </div>
+      <p class="copyright">
+        © 2026 Enrolly | Student Course Registration System
+      </p>
+    </footer>
+  </body>
 </html>
