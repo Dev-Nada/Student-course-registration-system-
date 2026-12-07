@@ -9,11 +9,13 @@
   </head>
   <body>
     <div class="container">
-      <ul class="sidebar">
+      <ul class="sidebar admin-sidebar">
         <li class="logo">ENROLLY</li>
         <li><a class="sideLink" href="admin.html">Dashboard</a></li>
         <li><a class="sideLink" href="#coursesSection">Courses</a></li>
         <li><a class="sideLink" href="#studentsSection">Students</a></li>
+        <li><a class="sideLink" href="#termsSection">Terms</a></li>
+        <li><a class="sideLink" href="#offeringsSection">Offerings</a></li>
         <li><a class="sideLink" href="#" id="logoutBtn">Logout</a></li>
         <li><a class="sideLink" href="#" id="themeToggle">Dark Mode</a></li>
       </ul>
@@ -255,6 +257,186 @@
             </div>
           </div>
         </section>
+
+        <section class="add-course-sec" id="termFormSection">
+          <h2 id="termFormTitle">Add Term</h2>
+          <form id="termForm" class="add-course-form" novalidate>
+            <input type="hidden" id="editingTermId" value="" />
+
+            <div class="form-field">
+              <label for="termIdInput">Term ID</label>
+              <input
+                type="text"
+                id="termIdInput"
+                placeholder="e.g. FALL2027"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="termNameInput">Term Name</label>
+              <input
+                type="text"
+                id="termNameInput"
+                placeholder="e.g. Fall 2027"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="termStartInput">Start Date</label>
+              <input type="date" id="termStartInput" required />
+            </div>
+
+            <div class="form-field">
+              <label for="termEndInput">End Date</label>
+              <input type="date" id="termEndInput" required />
+            </div>
+
+            <div class="form-field">
+              <label for="termRegInput">Registration</label>
+              <select id="termRegInput">
+                <option value="closed">Closed</option>
+                <option value="open">Open</option>
+              </select>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="add-course-btn" id="saveTermBtn">
+                Save Term
+              </button>
+              <button
+                type="button"
+                class="cancel-edit-btn"
+                id="cancelTermEditBtn"
+                hidden
+              >
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="message" id="termMessage" hidden></div>
+
+        <div class="admin-card" id="termsSection">
+          <h2>Terms Management</h2>
+          <div class="table-wrap">
+            <table class="regTable admin-courses" id="adminTermsTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Term</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th>Registration</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTermsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <section class="add-course-sec" id="offeringFormSection">
+          <h2 id="offeringFormTitle">Add Course Offering</h2>
+          <form id="offeringForm" class="add-course-form" novalidate>
+            <input type="hidden" id="editingOfferingId" value="" />
+
+            <div class="form-field">
+              <label for="offeringCourseInput">Course</label>
+              <select id="offeringCourseInput" required></select>
+            </div>
+
+            <div class="form-field">
+              <label for="offeringTermInput">Term</label>
+              <select id="offeringTermInput" required></select>
+            </div>
+
+            <div class="form-field">
+              <label for="offeringInstructorInput">Instructor</label>
+              <input
+                type="text"
+                id="offeringInstructorInput"
+                placeholder="e.g. Dr. Mona Samir"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="offeringRoomInput">Room</label>
+              <input
+                type="text"
+                id="offeringRoomInput"
+                placeholder="e.g. Hall A1"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="offeringDaysInput">Days</label>
+              <input
+                type="text"
+                id="offeringDaysInput"
+                placeholder="e.g. Sun/Tue"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="offeringSlotInput">Time Slot</label>
+              <select id="offeringSlotInput" required></select>
+            </div>
+
+            <div class="form-field">
+              <label for="offeringCapInput">Capacity</label>
+              <input
+                type="number"
+                id="offeringCapInput"
+                min="1"
+                max="500"
+                placeholder="40"
+                required
+              />
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="add-course-btn" id="saveOfferingBtn">
+                Save Offering
+              </button>
+              <button
+                type="button"
+                class="cancel-edit-btn"
+                id="cancelOfferingEditBtn"
+                hidden
+              >
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="message" id="offeringMessage" hidden></div>
+
+        <div class="admin-card" id="offeringsSection">
+          <h2>Course Offerings Management</h2>
+          <div class="table-wrap">
+            <table class="regTable admin-courses" id="adminOfferingsTable">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Term</th>
+                  <th>Instructor</th>
+                  <th>Room</th>
+                  <th>Schedule</th>
+                  <th>Seats</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminOfferingsBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
 

@@ -3,9 +3,12 @@ const KEYS = {
   courses: "enrolly_courses",
   current: "enrolly_current",
   theme: "enrolly_theme",
+  terms: "enrolly_terms",
+  offerings: "enrolly_offerings",
 };
 
 const VALID_SCHEDULE_SLOTS = ["09:00", "11:00", "13:00"];
+const VALID_SCHEDULE_DAYS = ["sun", "mon", "tue", "wed", "thu"];
 
 function save(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
@@ -125,12 +128,77 @@ const DEFAULT_COURSES = [
   },
 ];
 
+const DEFAULT_TERMS = [
+  {
+    termId: "FALL2026",
+    termName: "Fall 2026",
+    startDate: "2026-09-20",
+    endDate: "2027-01-15",
+    isRegistrationOpen: true,
+  },
+  {
+    termId: "SPRING2027",
+    termName: "Spring 2027",
+    startDate: "2027-02-14",
+    endDate: "2027-06-24",
+    isRegistrationOpen: false,
+  },
+];
+
+const DEFAULT_OFFERINGS = [
+  {
+    offeringId: "OFF001",
+    courseCode: "CS101",
+    termId: "FALL2026",
+    instructorName: "Dr. Hany Adel",
+    room: "Hall A1",
+    schedule: [
+      { day: "sun", slot: "13:00" },
+      { day: "tue", slot: "13:00" },
+    ],
+    capacity: 50,
+    enrolled: 45,
+  },
+  {
+    offeringId: "OFF002",
+    courseCode: "CS201",
+    termId: "FALL2026",
+    instructorName: "Dr. Mona Samir",
+    room: "Lab 2",
+    schedule: [
+      { day: "sun", slot: "09:00" },
+      { day: "tue", slot: "09:00" },
+    ],
+    capacity: 40,
+    enrolled: 29,
+  },
+  {
+    offeringId: "OFF003",
+    courseCode: "AI210",
+    termId: "SPRING2027",
+    instructorName: "Dr. Salma Kamal",
+    room: "Hall B3",
+    schedule: [
+      { day: "mon", slot: "09:00" },
+      { day: "wed", slot: "09:00" },
+    ],
+    capacity: 30,
+    enrolled: 0,
+  },
+];
+
 function seedInitialData() {
   if (!read(KEYS.users, null)) {
     save(KEYS.users, DEFAULT_USERS);
   }
   if (!read(KEYS.courses, null)) {
     save(KEYS.courses, DEFAULT_COURSES);
+  }
+  if (!read(KEYS.terms, null)) {
+    save(KEYS.terms, DEFAULT_TERMS);
+  }
+  if (!read(KEYS.offerings, null)) {
+    save(KEYS.offerings, DEFAULT_OFFERINGS);
   }
   if (!read(KEYS.theme, null)) {
     save(KEYS.theme, "light");
@@ -1284,6 +1352,559 @@ function initAdminPage() {
   }
 }
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function showTermMessage(text, type = "error") {
+  const msgEl = document.getElementById("termMessage");
+  if (!msgEl) return;
+  msgEl.textContent = text;
+  msgEl.className = `message ${type}`;
+  msgEl.hidden = false;
+}
+
+function showOfferingMessage(text, type = "error") {
+  const msgEl = document.getElementById("offeringMessage");
+  if (!msgEl) return;
+  msgEl.textContent = text;
+  msgEl.className = `message ${type}`;
+  msgEl.hidden = false;
+}
+
+function fillSelectOptions(selectEl, options, placeholder) {
+  if (!selectEl) return;
+  const previous = selectEl.value;
+  selectEl.innerHTML = [
+    `<option value="">${escapeHtml(placeholder)}</option>`,
+    ...options.map(
+      (option) =>
+        `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`,
+    ),
+  ].join("");
+  selectEl.value = options.some((option) => option.value === previous)
+    ? previous
+    : "";
+}
+
+function generateOfferingId(offerings) {
+  const maxNumber = offerings.reduce((max, offering) => {
+    const match = /^OFF(\d+)$/.exec(offering.offeringId);
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+  return `OFF${String(maxNumber + 1).padStart(3, "0")}`;
+}
+
+function renderAdminTerms(terms, tbodyEl) {
+  if (!tbodyEl) return;
+
+  if (terms.length === 0) {
+    tbodyEl.innerHTML = `
+      <tr>
+        <td colspan="6" style="text-align: center;">No terms available. Use the form above to add one.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbodyEl.innerHTML = terms
+    .map((term) => {
+      const isOpen = term.isRegistrationOpen === true;
+
+      return `
+        <tr>
+          <td>${escapeHtml(term.termId)}</td>
+          <td>${escapeHtml(term.termName)}</td>
+          <td>${escapeHtml(term.startDate)}</td>
+          <td>${escapeHtml(term.endDate)}</td>
+          <td>
+            <span class="status-badge ${isOpen ? "status-active" : "status-inactive"}">
+              ${isOpen ? "Open" : "Closed"}
+            </span>
+          </td>
+          <td>
+            <button type="button" class="Dbtn edit-term-btn" data-id="${escapeHtml(term.termId)}">Edit</button>
+            <button type="button" class="Rbtn delete-term-btn" data-id="${escapeHtml(term.termId)}">Delete</button>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+function refreshAdminTermViews() {
+  renderAdminTerms(
+    read(KEYS.terms, []),
+    document.getElementById("adminTermsBody"),
+  );
+}
+
+function refreshOfferingSelects() {
+  const courses = read(KEYS.courses, []);
+  const terms = read(KEYS.terms, []);
+
+  fillSelectOptions(
+    document.getElementById("offeringCourseInput"),
+    courses.map((course) => ({
+      value: course.code,
+      label: `${course.code} - ${course.title}`,
+    })),
+    "Select a course",
+  );
+
+  fillSelectOptions(
+    document.getElementById("offeringTermInput"),
+    terms.map((term) => ({ value: term.termId, label: term.termName })),
+    "Select a term",
+  );
+
+  fillSelectOptions(
+    document.getElementById("offeringSlotInput"),
+    VALID_SCHEDULE_SLOTS.map((slot) => ({ value: slot, label: slot })),
+    "Select a time slot",
+  );
+}
+
+function renderAdminOfferings(offerings, courses, terms, tbodyEl) {
+  if (!tbodyEl) return;
+
+  if (offerings.length === 0) {
+    tbodyEl.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align: center;">No course offerings available. Use the form above to add one.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbodyEl.innerHTML = offerings
+    .map((offering) => {
+      const course = courses.find((c) => c.code === offering.courseCode);
+      const term = terms.find((t) => t.termId === offering.termId);
+      const courseLabel = course
+        ? `${course.code} - ${course.title}`
+        : `${offering.courseCode} (removed)`;
+      const termLabel = term ? term.termName : `${offering.termId} (removed)`;
+      const scheduleText = formatScheduleForInput(offering.schedule) || "TBA";
+
+      return `
+        <tr>
+          <td>${escapeHtml(courseLabel)}</td>
+          <td>${escapeHtml(termLabel)}</td>
+          <td>${escapeHtml(offering.instructorName)}</td>
+          <td>${escapeHtml(offering.room)}</td>
+          <td>${escapeHtml(scheduleText)}</td>
+          <td>${offering.enrolled || 0} / ${offering.capacity}</td>
+          <td>
+            <button type="button" class="Dbtn edit-offering-btn" data-id="${escapeHtml(offering.offeringId)}">Edit</button>
+            <button type="button" class="Rbtn delete-offering-btn" data-id="${escapeHtml(offering.offeringId)}">Delete</button>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+function refreshAdminOfferingViews() {
+  refreshOfferingSelects();
+  renderAdminOfferings(
+    read(KEYS.offerings, []),
+    read(KEYS.courses, []),
+    read(KEYS.terms, []),
+    document.getElementById("adminOfferingsBody"),
+  );
+}
+
+function initAdminTermsPage() {
+  const termForm = document.getElementById("termForm");
+  const adminTermsBody = document.getElementById("adminTermsBody");
+
+  if (!termForm && !adminTermsBody) return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser || currentUser.role !== "admin") return;
+
+  const editingIdInput = document.getElementById("editingTermId");
+  const formTitleEl = document.getElementById("termFormTitle");
+  const idInput = document.getElementById("termIdInput");
+  const nameInput = document.getElementById("termNameInput");
+  const startInput = document.getElementById("termStartInput");
+  const endInput = document.getElementById("termEndInput");
+  const regInput = document.getElementById("termRegInput");
+  const saveBtn = document.getElementById("saveTermBtn");
+  const cancelEditBtn = document.getElementById("cancelTermEditBtn");
+
+  function resetTermForm() {
+    if (termForm) termForm.reset();
+    if (editingIdInput) editingIdInput.value = "";
+    if (idInput) idInput.disabled = false;
+    if (formTitleEl) formTitleEl.textContent = "Add Term";
+    if (saveBtn) saveBtn.textContent = "Save Term";
+    if (cancelEditBtn) cancelEditBtn.hidden = true;
+  }
+
+  refreshAdminTermViews();
+
+  if (cancelEditBtn) {
+    cancelEditBtn.addEventListener("click", () => {
+      resetTermForm();
+      showTermMessage("Edit cancelled.", "success");
+    });
+  }
+
+  if (termForm) {
+    termForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const originalId = editingIdInput ? editingIdInput.value.trim() : "";
+      const termId = idInput.value.trim().toUpperCase();
+      const termName = nameInput.value.trim();
+      const startDate = startInput.value;
+      const endDate = endInput.value;
+      const isRegistrationOpen = regInput.value === "open";
+
+      if (!termId || !termName || !startDate || !endDate) {
+        showTermMessage(
+          "Please enter term ID, name, start date, and end date.",
+          "error",
+        );
+        return;
+      }
+
+      if (!/^[A-Z0-9_-]+$/.test(termId)) {
+        showTermMessage(
+          "Term ID can only contain letters, numbers, hyphens, and underscores.",
+          "error",
+        );
+        return;
+      }
+
+      if (endDate <= startDate) {
+        showTermMessage("End date must be after the start date.", "error");
+        return;
+      }
+
+      let terms = read(KEYS.terms, []);
+
+      if (originalId) {
+        terms = terms.map((t) =>
+          t.termId === originalId
+            ? { ...t, termName, startDate, endDate, isRegistrationOpen }
+            : t,
+        );
+        save(KEYS.terms, terms);
+        resetTermForm();
+        showTermMessage(`Term ${originalId} updated successfully!`, "success");
+        refreshAdminTermViews();
+        refreshAdminOfferingViews();
+        return;
+      }
+
+      const duplicate = terms.some((t) => t.termId.toUpperCase() === termId);
+      if (duplicate) {
+        showTermMessage(`Term ID ${termId} already exists.`, "error");
+        return;
+      }
+
+      terms.push({
+        termId,
+        termName,
+        startDate,
+        endDate,
+        isRegistrationOpen,
+      });
+      save(KEYS.terms, terms);
+      resetTermForm();
+      showTermMessage(`Term ${termId} added successfully!`, "success");
+      refreshAdminTermViews();
+      refreshAdminOfferingViews();
+    });
+  }
+
+  if (adminTermsBody) {
+    adminTermsBody.addEventListener("click", (event) => {
+      const editBtn = event.target.closest(".edit-term-btn");
+      const deleteBtn = event.target.closest(".delete-term-btn");
+
+      if (editBtn) {
+        const id = editBtn.getAttribute("data-id");
+        const target = read(KEYS.terms, []).find((t) => t.termId === id);
+        if (!target) return;
+
+        if (editingIdInput) editingIdInput.value = target.termId;
+        if (idInput) {
+          idInput.value = target.termId;
+          idInput.disabled = true;
+        }
+        if (nameInput) nameInput.value = target.termName;
+        if (startInput) startInput.value = target.startDate;
+        if (endInput) endInput.value = target.endDate;
+        if (regInput)
+          regInput.value = target.isRegistrationOpen ? "open" : "closed";
+        if (formTitleEl)
+          formTitleEl.textContent = `Edit Term (${target.termId})`;
+        if (saveBtn) saveBtn.textContent = "Update Term";
+        if (cancelEditBtn) cancelEditBtn.hidden = false;
+        termForm.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      if (deleteBtn) {
+        const id = deleteBtn.getAttribute("data-id");
+        const attachedCount = read(KEYS.offerings, []).filter(
+          (o) => o.termId === id,
+        ).length;
+
+        if (attachedCount > 0) {
+          showTermMessage(
+            `Cannot delete term ${id}: it still has ${attachedCount} ${attachedCount === 1 ? "offering" : "offerings"} attached. Delete those offerings first.`,
+            "error",
+          );
+          return;
+        }
+
+        if (!window.confirm(`Are you sure you want to delete term ${id}?`)) {
+          return;
+        }
+
+        const terms = read(KEYS.terms, []).filter((t) => t.termId !== id);
+        save(KEYS.terms, terms);
+
+        if (editingIdInput && editingIdInput.value === id) resetTermForm();
+
+        showTermMessage(`Term ${id} deleted.`, "success");
+        refreshAdminTermViews();
+        refreshAdminOfferingViews();
+      }
+    });
+  }
+}
+
+function initAdminOfferingsPage() {
+  const offeringForm = document.getElementById("offeringForm");
+  const adminOfferingsBody = document.getElementById("adminOfferingsBody");
+
+  if (!offeringForm && !adminOfferingsBody) return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser || currentUser.role !== "admin") return;
+
+  const editingIdInput = document.getElementById("editingOfferingId");
+  const formTitleEl = document.getElementById("offeringFormTitle");
+  const courseInput = document.getElementById("offeringCourseInput");
+  const termInput = document.getElementById("offeringTermInput");
+  const instructorInput = document.getElementById("offeringInstructorInput");
+  const roomInput = document.getElementById("offeringRoomInput");
+  const daysInput = document.getElementById("offeringDaysInput");
+  const slotInput = document.getElementById("offeringSlotInput");
+  const capInput = document.getElementById("offeringCapInput");
+  const saveBtn = document.getElementById("saveOfferingBtn");
+  const cancelEditBtn = document.getElementById("cancelOfferingEditBtn");
+
+  function resetOfferingForm() {
+    if (offeringForm) offeringForm.reset();
+    if (editingIdInput) editingIdInput.value = "";
+    if (formTitleEl) formTitleEl.textContent = "Add Course Offering";
+    if (saveBtn) saveBtn.textContent = "Save Offering";
+    if (cancelEditBtn) cancelEditBtn.hidden = true;
+  }
+
+  refreshAdminOfferingViews();
+
+  if (courseInput) {
+    courseInput.addEventListener("focus", refreshOfferingSelects);
+  }
+  if (termInput) {
+    termInput.addEventListener("focus", refreshOfferingSelects);
+  }
+
+  if (cancelEditBtn) {
+    cancelEditBtn.addEventListener("click", () => {
+      resetOfferingForm();
+      showOfferingMessage("Edit cancelled.", "success");
+    });
+  }
+
+  if (offeringForm) {
+    offeringForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const originalId = editingIdInput ? editingIdInput.value.trim() : "";
+      const courseCode = courseInput.value;
+      const termId = termInput.value;
+      const instructorName = instructorInput.value.trim();
+      const room = roomInput.value.trim();
+      const daysText = daysInput.value.trim().toLowerCase();
+      const slot = slotInput.value;
+      const capacity = Number(capInput.value);
+
+      const courses = read(KEYS.courses, []);
+      const terms = read(KEYS.terms, []);
+
+      if (!courseCode || !courses.some((c) => c.code === courseCode)) {
+        showOfferingMessage("Please select a course from the list.", "error");
+        return;
+      }
+
+      if (!termId || !terms.some((t) => t.termId === termId)) {
+        showOfferingMessage("Please select a term from the list.", "error");
+        return;
+      }
+
+      if (!instructorName || !room) {
+        showOfferingMessage(
+          "Please enter the instructor name and room.",
+          "error",
+        );
+        return;
+      }
+
+      const days = VALID_SCHEDULE_DAYS.filter((day) => daysText.includes(day));
+      if (days.length === 0) {
+        showOfferingMessage(
+          "Please enter at least one valid day (Sun, Mon, Tue, Wed, Thu).",
+          "error",
+        );
+        return;
+      }
+
+      if (!VALID_SCHEDULE_SLOTS.includes(slot)) {
+        showOfferingMessage("Please select a valid time slot.", "error");
+        return;
+      }
+
+      if (!Number.isInteger(capacity) || capacity < 1 || capacity > 500) {
+        showOfferingMessage(
+          "Capacity must be a whole number between 1 and 500.",
+          "error",
+        );
+        return;
+      }
+
+      const schedule = days.map((day) => ({ day, slot }));
+      let offerings = read(KEYS.offerings, []);
+
+      if (originalId) {
+        const existing = offerings.find((o) => o.offeringId === originalId);
+        if (!existing) return;
+
+        if (capacity < (existing.enrolled || 0)) {
+          showOfferingMessage(
+            `Capacity cannot be lower than the ${existing.enrolled} students already enrolled.`,
+            "error",
+          );
+          return;
+        }
+
+        offerings = offerings.map((o) =>
+          o.offeringId === originalId
+            ? {
+                ...o,
+                courseCode,
+                termId,
+                instructorName,
+                room,
+                schedule,
+                capacity,
+              }
+            : o,
+        );
+        save(KEYS.offerings, offerings);
+        resetOfferingForm();
+        showOfferingMessage(
+          `Offering ${originalId} updated successfully!`,
+          "success",
+        );
+        refreshAdminOfferingViews();
+        return;
+      }
+
+      const newOffering = {
+        offeringId: generateOfferingId(offerings),
+        courseCode,
+        termId,
+        instructorName,
+        room,
+        schedule,
+        capacity,
+        enrolled: 0,
+      };
+
+      offerings.push(newOffering);
+      save(KEYS.offerings, offerings);
+      resetOfferingForm();
+      showOfferingMessage(
+        `Offering ${newOffering.offeringId} added successfully!`,
+        "success",
+      );
+      refreshAdminOfferingViews();
+    });
+  }
+
+  if (adminOfferingsBody) {
+    adminOfferingsBody.addEventListener("click", (event) => {
+      const editBtn = event.target.closest(".edit-offering-btn");
+      const deleteBtn = event.target.closest(".delete-offering-btn");
+
+      if (editBtn) {
+        const id = editBtn.getAttribute("data-id");
+        const target = read(KEYS.offerings, []).find(
+          (o) => o.offeringId === id,
+        );
+        if (!target) return;
+
+        refreshOfferingSelects();
+
+        if (editingIdInput) editingIdInput.value = target.offeringId;
+        if (courseInput) courseInput.value = target.courseCode;
+        if (termInput) termInput.value = target.termId;
+        if (instructorInput) instructorInput.value = target.instructorName;
+        if (roomInput) roomInput.value = target.room;
+        if (daysInput)
+          daysInput.value = (target.schedule || [])
+            .map((s) => s.day.charAt(0).toUpperCase() + s.day.slice(1))
+            .join("/");
+        if (slotInput)
+          slotInput.value =
+            target.schedule && target.schedule[0]
+              ? target.schedule[0].slot
+              : "";
+        if (capInput) capInput.value = target.capacity;
+        if (formTitleEl)
+          formTitleEl.textContent = `Edit Course Offering (${target.offeringId})`;
+        if (saveBtn) saveBtn.textContent = "Update Offering";
+        if (cancelEditBtn) cancelEditBtn.hidden = false;
+        offeringForm.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      if (deleteBtn) {
+        const id = deleteBtn.getAttribute("data-id");
+        if (
+          !window.confirm(`Are you sure you want to delete offering ${id}?`)
+        ) {
+          return;
+        }
+
+        const offerings = read(KEYS.offerings, []).filter(
+          (o) => o.offeringId !== id,
+        );
+        save(KEYS.offerings, offerings);
+
+        if (editingIdInput && editingIdInput.value === id) resetOfferingForm();
+
+        showOfferingMessage(`Offering ${id} deleted.`, "success");
+        refreshAdminOfferingViews();
+      }
+    });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   seedInitialData();
   initTheme();
@@ -1294,6 +1915,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initCourseDetailsPage();
   initWeeklySchedulePage();
   initAdminPage();
+  initAdminTermsPage();
+  initAdminOfferingsPage();
 });
 
 function showProfileMessage(text, type = "error") {

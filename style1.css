@@ -1279,3 +1279,9 @@ button:disabled,
     width: 100%;
   }
 }
+
+@media (min-width: 951px) {
+  .admin-sidebar {
+    grid-template-rows: repeat(8, 1fr);
+  }
+}
